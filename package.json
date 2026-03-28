@@ -1,0 +1,44 @@
+{
+  "name": "splitasy-backend",
+  "version": "1.0.0",
+  "description": "Backend API for SplitEasy bill-splitting app",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "migrate": "node-pg-migrate up --migrations-dir src/db/migrations --envPath .env",
+    "migrate:down": "node-pg-migrate down --migrations-dir src/db/migrations --envPath .env",
+    "migrate:create": "node-pg-migrate create --migrations-dir src/db/migrations",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src/ --ext .ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.700.0",
+    "@aws-sdk/client-sqs": "^3.700.0",
+    "@aws-sdk/client-textract": "^3.700.0",
+    "@aws-sdk/s3-request-presigner": "^3.700.0",
+    "@fastify/cors": "^10.0.0",
+    "@fastify/rate-limit": "^10.0.0",
+    "fastify": "^5.1.0",
+    "fastify-plugin": "^5.0.0",
+    "jose": "^5.9.0",
+    "node-pg-migrate": "^7.7.0",
+    "pg": "^8.13.0",
+    "pino": "^9.5.0",
+    "ulid": "^2.3.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0",
+    "vitest": "^2.1.0"
+  }
+}
